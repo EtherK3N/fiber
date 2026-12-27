@@ -683,7 +683,7 @@ func Test_OpenAPI_LearnKnownAnswerAllocatesNothing(t *testing.T) {
 			fctx.Request.SetRequestURI("/x")
 			serve := func() { handler(fctx); fctx.ResetUserValues() }
 			serve()
-			return apptest.FewestAllocs(3, 100, serve)
+			return apptest.FewestAllocs(200, 1, serve) // an average would round what sync.Pool drops under the race detector
 		}
 		plain, learning := fiber.New(), fiber.New()
 		Learn(learning)
